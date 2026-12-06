@@ -18,6 +18,7 @@ class Window {
   public:
     Window(int width, int height, std::string_view title);
     bool createWindow();
+    SDL_Window* getWindow() const;
     uint32_t getExtensionCount() const;
     const char* const* getExtensionNames() const;
     bool getExtensions();

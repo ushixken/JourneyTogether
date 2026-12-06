@@ -16,6 +16,10 @@ bool Window::createWindow() {
     return true;
 }
 
+SDL_Window* Window::getWindow() const {
+    return m_window;
+}
+
 bool Window::getExtensions() {
     extension_names = SDL_Vulkan_GetInstanceExtensions(&extension_count);
     if (!extension_names) {

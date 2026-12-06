@@ -13,6 +13,12 @@ bool Application::initApp() {
         return false;
     if (!m_vulkan.createInstance())
         return false;
+    if (!m_vulkan.createSurface())
+        return false;
+    if (!m_vulkan.selectPhysicalDevice())
+        return false;
+    if (!m_vulkan.makeDevice())
+        return false;
 
     return true;
 }
