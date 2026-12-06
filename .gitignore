@@ -1,0 +1,15 @@
+# Build directories
+build/
+cmake-build-*/
+
+# Visual Studio
+.vs/
+
+# Compiled binaries
+*.exe
+*.dll
+*.lib
+*.pdb
+
+# IDE files
+.idea/
