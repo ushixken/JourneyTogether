@@ -22,6 +22,7 @@ class Window {
     uint32_t getExtensionCount() const;
     const char* const* getExtensionNames() const;
     bool getExtensions();
+
     void destroy();
     ~Window();
 };

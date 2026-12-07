@@ -236,6 +236,12 @@ std::optional<SwapchainSupportDetails> VulkanContext::querySwapchainSupport() {
 
     return scDetails;
 }
+VkSurfaceKHR VulkanContext::getSurface() const {
+    return m_surface;
+}
+VkDevice VulkanContext::getDevice() const {
+    return m_device;
+}
 
 VulkanContext::~VulkanContext() {
     if (m_device != VK_NULL_HANDLE) {

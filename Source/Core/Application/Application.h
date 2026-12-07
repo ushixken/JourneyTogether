@@ -4,6 +4,7 @@
 #include "Core/Window/Window.h"
 #include "Core/SDL/SDLContext.h"
 #include "Core/Graphics/Vulkan/VulkanContext.h"
+#include "Core/Graphics/Vulkan/Swapchain.h"
 
 class Application {
   private:
@@ -11,6 +12,7 @@ class Application {
     SDLContext m_sdl;
     Window m_window;
     VulkanContext m_vulkan;
+    Swapchain m_swapchain;
 
   public:
     Application();

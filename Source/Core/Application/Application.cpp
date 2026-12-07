@@ -3,7 +3,7 @@
 #include <SDL3/SDL.h>
 #include <iostream>
 
-Application::Application() : m_window{1280, 720, "Doom Engine"}, m_vulkan(m_window) {
+Application::Application() : m_window{1280, 720, "Doom Engine"}, m_swapchain(m_window, m_vulkan), m_vulkan{m_window} {
 }
 
 bool Application::initApp() {
@@ -18,6 +18,8 @@ bool Application::initApp() {
     if (!m_vulkan.selectPhysicalDevice())
         return false;
     if (!m_vulkan.makeDevice())
+        return false;
+    if (!m_swapchain.createSwapchain())
         return false;
 
     return true;

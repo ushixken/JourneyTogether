@@ -8,8 +8,8 @@
 
 struct SwapchainSupportDetails {
     VkSurfaceCapabilitiesKHR surfaceCapabilities{};
-    std::vector<VkSurfaceFormatKHR> surfaceFormat{};
     std::vector<VkPresentModeKHR> presentMode{};
+    std::vector<VkSurfaceFormatKHR> surfaceFormat{};
 };
 
 class VulkanContext {
@@ -32,6 +32,8 @@ class VulkanContext {
     bool selectPhysicalDevice();
     bool makeDevice();
     std::optional<SwapchainSupportDetails> querySwapchainSupport();
+    VkSurfaceKHR getSurface() const;
+    VkDevice getDevice() const;
     ~VulkanContext();
 };
 
