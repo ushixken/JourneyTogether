@@ -76,6 +76,7 @@ bool VulkanContext::selectPhysicalDevice() {
     std::cout << "Successfully selected a physical device.\n";
     VkPhysicalDeviceProperties physicalDeviceProperties{};
     vkGetPhysicalDeviceProperties(m_physicalDevice, &physicalDeviceProperties);
+
     return true;
 }
 
@@ -152,12 +153,27 @@ bool VulkanContext::makeDevice() {
         return false;
     }
 
+    VkPhysicalDeviceDynamicRenderingFeatures physicalDeviceDynamicRenderingFeatures{};
+    physicalDeviceDynamicRenderingFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES;
+
+    VkPhysicalDeviceFeatures2 physicalDeviceFeatures{};
+    physicalDeviceFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
+    physicalDeviceFeatures.pNext = &physicalDeviceDynamicRenderingFeatures;
+    vkGetPhysicalDeviceFeatures2(m_physicalDevice, &physicalDeviceFeatures);
+
+    if (!physicalDeviceDynamicRenderingFeatures.dynamicRendering) {
+        return false;
+    }
+
+    std::cout << "Has Dynamic Rendering\n";
+
     VkDeviceCreateInfo deviceCreateInfo{};
     deviceCreateInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
     deviceCreateInfo.pQueueCreateInfos = &deviceQueueCreateInfo;
     deviceCreateInfo.queueCreateInfoCount = 1;
     deviceCreateInfo.enabledExtensionCount = 1;
     deviceCreateInfo.ppEnabledExtensionNames = &deviceExtension;
+    deviceCreateInfo.pNext = &physicalDeviceDynamicRenderingFeatures;
 
     VkResult createDeviceResult = vkCreateDevice(m_physicalDevice, &deviceCreateInfo, nullptr, &m_device);
     if (createDeviceResult != VK_SUCCESS) {
